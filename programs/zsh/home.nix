@@ -7,6 +7,16 @@
   programs.zsh = lib.mkIf config.programs.zsh.enable {
     enableCompletion = true;
 
+    shellAliases = {
+      rg = "rg --smart-case --hyperlink-format=kitty";
+      diff = "diff --color=auto";
+      grep = "grep --color=auto";
+      df = "df -hT";
+      du = "du -h";
+      free = "free -h";
+      l = "lazygit";
+    };
+
     setOptions = [
       "AUTO_PUSHD" # Remember previously visited directorys
       "PUSHD_IGNORE_DUPS"
