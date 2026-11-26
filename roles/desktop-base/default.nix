@@ -17,6 +17,7 @@ lib.mkIf config.roles-config.desktop-base.enable {
   programs-config.yazi.enable = true;
   programs-config.eza.enable = true;
   programs-config.bat.enable = true;
+  programs-config.starship.enable = true;
 
   services = {
     fwupd.enable = true; # BIOS update daemon
