@@ -106,7 +106,25 @@
           eval "$(${lib.getExe config.programs.zoxide.package} init zsh)"
         ''
       ))
-    ];
+      (lib.mkOrder 2200 ''
+        # Mark modern Nix shells for Starship
+        nix() {
+          if [[ "$1" == "shell" ]]; then
+            shift
+            local -a packages
+            local arg
 
+            for arg in "$@"; do
+              [[ "$arg" == -* ]] && break
+              packages+=("''${arg##*#}")
+            done
+
+            IN_NIX_SHELL=impure name="''${(j:, :)packages}" command nix shell "$@"
+          else
+            command nix "$@"
+          fi
+        }
+      '')
+    ];
   };
 }
