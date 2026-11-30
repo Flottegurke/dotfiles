@@ -6,6 +6,7 @@
 
   programs.zsh = lib.mkIf config.programs.zsh.enable {
     enableCompletion = true;
+    syntaxHighlighting.enable = false;
 
     shellAliases = {
       rg = "rg --smart-case --hyperlink-format=kitty";
@@ -73,7 +74,7 @@
         # File and directory previews
         zstyle ':fzf-tab:complete:*:*' fzf-preview '
           if [[ -n "$realpath" && -d "$realpath" ]]; then
-            ${pkgs.eza}/bin/eza -la --group-directories-first --color=always -- "$realpath"
+            ${pkgs.eza}/bin/eza -la --icons=always --group-directories-first --color=always -- "$realpath"
           elif [[ -n "$realpath" && -f "$realpath" ]]; then
             ${pkgs.bat}/bin/bat --color=always --style=numbers --line-range=:200 -- "$realpath"
           fi
@@ -81,10 +82,9 @@
         zstyle ':fzf-tab:complete:*:options' fzf-preview # No file preview for command options
 
         zstyle ':fzf-tab:*' use-fzf-default-opts yes
-        # Catppuccin Mocha with Sapphire accent
-        #zstyle ':fzf-tab:*' fzf-flags \
-          #'--color=fg:#cdd6f4,fg+:#cdd6f4,bg:#1e1e2e,bg+:#313244,hl:#74c7ec,hl+:#74c7ec,prompt:#74c7ec,pointer:#74c7ec,marker:#a6e3a1,info:#a6adc8,header:#a6adc8' \
-          #'--preview-window=right:50%:wrap'
+        zstyle ':fzf-tab:*' fzf-flags \
+          '--color=fg:#cdd6f4,fg+:#cdd6f4,bg:#1e1e2e,bg+:#313244,hl:#74c7ec,hl+:#74c7ec,prompt:#74c7ec,pointer:#74c7ec,marker:#a6e3a1,info:#a6adc8,header:#a6adc8' \
+          '--preview-window=right:50%:wrap'
 
         source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
       '')
