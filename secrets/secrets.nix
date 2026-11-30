@@ -1,5 +1,6 @@
 let
-  keys = import ./keys.nix { lib = (import <nixpkgs> {}).lib; };
+  lib = (import <nixpkgs> {}).lib;
+  keys = import ./keys.nix { inherit lib; };
 in
 {
   "brave-bitwarden-serverUrl.age".publicKeys = keys.allDesktops;
@@ -10,3 +11,4 @@ in
   "users-flottegurke-password.age".publicKeys = keys.allMachines;
   "users-graf-password.age".publicKeys = keys.allMachines;
 }
+// lib.genAttrs (map (variant: "Commic-${variant}.age") (import ../common/fonts/commic/variants.nix)) (_: { publicKeys = keys.allDesktops; })

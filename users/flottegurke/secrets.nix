@@ -1,5 +1,9 @@
 { lib, config, ... }:
 {
+  imports = [
+    ../../common/fonts/commic/secrets.nix
+  ];
+
   age.secrets."users-flottegurke-git-identity" = lib.mkIf config.users-config.flottegurke.enable {
     file = ../../secrets/users-flottegurke-git-identity.age;
     owner = "flottegurke";

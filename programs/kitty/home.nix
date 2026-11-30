@@ -3,6 +3,11 @@
   programs.kitty = lib.mkIf osConfig.programs-config.kitty.enable {
     enable = true;
 
+    font = {
+      name = "Commic Ligatures";
+      package = null;
+    };
+
     settings = {
       scrollback_lines = 10000;
       enable_audio_bell = false;

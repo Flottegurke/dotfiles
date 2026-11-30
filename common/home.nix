@@ -7,6 +7,7 @@
   home-manager.sharedModules = [
     ../programs/home.nix
     ../modules/home-manager
+    ./fonts/commic/home.nix
     { programs.home-manager.enable = true; }
     inputs.plasma-manager.homeModules.plasma-manager
   ];

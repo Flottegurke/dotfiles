@@ -1,6 +1,5 @@
 { lib, config, pkgs, ... }:
 lib.mkIf config.roles-config.desktop-base.enable {
-
   environment.systemPackages = with pkgs; [
     signal-desktop
     gum
@@ -8,6 +7,7 @@ lib.mkIf config.roles-config.desktop-base.enable {
     tokei
     rpi-imager
     wireguard-tools
+    nerd-fonts.symbols-only
   ];
   programs.thunderbird.enable = true;
   programs-config.brave.enable = true;
