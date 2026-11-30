@@ -53,7 +53,7 @@
 
       hostname = {
         ssh_only = true;
-        ssh_symbol = "ssh ";
+        ssh_symbol = " ";
         trim_at = "";
 
         style = "bold peach";
@@ -65,7 +65,7 @@
         truncation_symbol = "…/";
         truncate_to_repo = true;
         fish_style_pwd_dir_length = 3;
-        read_only = " 󰌾";
+        read_only = " 󰌾 ";
         read_only_style = "bold red";
 
         style = "bold sapphire";
@@ -76,7 +76,7 @@
       };
 
       git_branch = {
-        symbol = " ";
+        symbol = " ";
         truncation_length = 20;
         truncation_symbol = "…";
 
@@ -85,28 +85,28 @@
       };
 
       git_status = {
-        conflicted = "[=$count](bold red) ";
-        ahead = "[⇡$count](bold sapphire) ";
-        behind = "[⇣$count](bold peach) ";
-        diverged = "[⇡$ahead_count](bold sapphire) [⇣$behind_count](bold peach) ";
-        untracked = "[?$count](overlay1) ";
-        stashed = "[*$count](mauve) ";
-        modified = "[!$count](yellow) ";
-        staged = "[+$count](green) ";
-        renamed = "[»$count](blue) ";
-        deleted = "[✘$count](red) ";
+        conflicted = "[ $count](bold red) ";
+        ahead = "[$count](bold sapphire) ";
+        behind = "[ $count](bold peach) ";
+        diverged = "[ $ahead_count](bold sapphire) [ $behind_count](bold peach) ";
+        untracked = "[ $count](bold peach) ";
+        stashed = "[ $count](mauve) ";
+        modified = "[ $count](yellow) ";
+        staged = "[ $count](green) ";
+        renamed = "[󰑕 $count](blue) ";
+        deleted = "[󰮉 $count](red) ";
 
         style = "bold yellow";
-        format = "([$all_status$ahead_behind]($style) )";
+        format = "([$all_status$ahead_behind]($style))";
       };
 
       nix_shell = {
         disabled = false;
         heuristic = false;
 
-        impure_msg = "[❄( \\($name\\))](bold yellow)";
-        pure_msg = "[❄( \\($name\\))](bold green)";
-        unknown_msg = "[❄( \\($name\\))](bold blue)";
+        impure_msg = "[󱄅 (\\($name\\))](bold yellow)";
+        pure_msg = "[󱄅 (\\($name\\))](bold green)";
+        unknown_msg = "[󱄅 (\\($name\\))](bold blue)";
 
         format = "$state ";
       };
@@ -115,16 +115,16 @@
         min_time = 2000;
 
         style = "overlay1";
-        format = "[󱎫 $duration]($style) ";
+        format = "[ $duration]($style) ";
       };
 
       status = {
         disabled = false;
         symbol = "✘ ";
         not_executable_symbol = "󰌾 ";
-        not_found_symbol = "? ";
-        sigint_symbol = "󰜺 ";
-        signal_symbol = "󱐋 ";
+        not_found_symbol = " ";
+        sigint_symbol = " ";
+        signal_symbol = " ";
         recognize_signal_code = true;
         map_symbol = true;
 
@@ -143,7 +143,7 @@
       };
       jobs = {
         disabled = false;
-        symbol = "⚙ ";
+        symbol = " ";
         symbol_threshold = 1;
         number_threshold = 1;
 
@@ -154,7 +154,7 @@
         disabled = false;
 
         threshold = 2;
-        symbol = "↳ ";
+        symbol = " ";
         style = "overlay1";
 
         format = "[$symbol$shlvl]($style) ";
@@ -164,34 +164,34 @@
         symbol = "󰌆 ";
 
         style = "bold peach";
-        format = "[$symbol]($style)";
+        format = "[$symbol]($style) ";
       };
       python = {
-        symbol = " ";
+        symbol = " ";
         style = "yellow";
 
         format = "[$symbol$version( \\($virtualenv\\))]($style) ";
       };
       java = {
-        symbol = " ";
+        symbol = " ";
         style = "peach";
 
         format = "[$symbol$version]($style) ";
       };
       nodejs = {
-        symbol = " ";
+        symbol = " ";
         style = "green";
 
         format = "[$symbol$version]($style) ";
       };
       rust = {
-        symbol = " ";
+        symbol = " ";
         style = "peach";
 
         format = "[$symbol$version]($style) ";
       };
       cmake = {
-        symbol = "△ ";
+        symbol = " ";
         style = "blue";
 
         format = "[$symbol$version]($style) ";
