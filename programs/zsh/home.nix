@@ -53,11 +53,12 @@
             --preview 'if [ -d {} ]; then ${pkgs.eza}/bin/eza -la --group-directories-first --color=always -- {}; \
             elif [ -f {} ]; then ${pkgs.bat}/bin/bat --color=always --paging=never --style=numbers --line-range=:200 -- {}; fi' \
             --preview-window='right,50%,wrap' --bind='ctrl-/:toggle-preview'"
-          export FZF_ALT_C_OPTS="--height=40% --min-height=7 --walker-skip .git,node_modules,.direnv,result"
           export FZF_ALT_C_OPTS="--height=40% --min-height=12 --walker-skip .git,node_modules,.direnv,result
             --preview '${pkgs.eza}/bin/eza -la --group-directories-first --color=always -- {}'
             --preview-window='right,50%,wrap' --bind='ctrl-/:toggle-preview'"
           source ${config.programs.fzf.package}/share/fzf/key-bindings.zsh
+        bindkey -M emacs -r '^T' # Remove the original fzf binding
+        bindkey -M emacs '^[f' fzf-file-widget # Alt+F: fzf file selection
         ''
       ))
 
@@ -91,7 +92,9 @@
       '')
 
       (lib.mkOrder 2000 ''
-        # Autosuggestion keybinding
+        # Autosuggestions
+        ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=()
+        ZSH_AUTOSUGGEST_PARTIAL_ACCEPT_WIDGETS=()
         bindkey '^@' autosuggest-accept
 
 

@@ -4,6 +4,13 @@
     enable = true;
     themeFile = "Catppuccin-Mocha";
 
+    shellIntegration = {
+      mode = "enabled";
+      enableZshIntegration = true;
+      enableBashIntegration = false;
+      enableFishIntegration = false;
+    };
+
     font = {
       name = "Commic Ligatures";
       package = null;
@@ -11,6 +18,7 @@
 
     settings = {
       enable_audio_bell = false;
+      confirm_os_window_close = -1;
       cursor_beam_thickness = 1.5;
       cursor_trail = 4;
       cursor_trail_decay = "0.2 0.35";
@@ -58,14 +66,33 @@
 
     keybindings = {
       "ctrl+f" = "search_scrollback";
+      "ctrl+shift+f2" = "no_op"; # prevent editing kittys config file
+      "ctrl+up" = "scroll_to_prompt -1";
+      "ctrl+down" = "scroll_to_prompt 1";
+      "ctrl+shift+c" = "copy_selection_or_last_command_output";
+
+      # Don't intercept the key strokes to make zsh-shift-select work
+      "ctrl+shift+left" = "no_op";
+      "ctrl+shift+right" = "no_op";
+      "ctrl+shift+home" = "no_op";
+      "ctrl+shift+end" = "no_op";
 
       "ctrl+t" = "new_tab";
       "ctrl+w" = "close_tab";
       "ctrl+tab" = "next_tab";
       "ctrl+shift+tab" = "previous_tab";
+      "ctrl+1" = "goto_tab 1";
+      "ctrl+2" = "goto_tab 2";
+      "ctrl+3" = "goto_tab 3";
+      "ctrl+4" = "goto_tab 4";
+      "ctrl+5" = "goto_tab 5";
+      "ctrl+6" = "goto_tab 6";
+      "ctrl+7" = "goto_tab 7";
+      "ctrl+8" = "goto_tab 8";
+      "ctrl+9" = "goto_tab 9";
 
       "alt+p" = "launch --location=split --cwd=current";
-      "alt+o" = "close_window";
+      "alt+o" = "close_window_with_confirmation ignore-shell";
       "alt+s" = "toggle_layout stack";
       "alt+t" = "layout_action rotate";
       "alt+h" = "neighboring_window left";
