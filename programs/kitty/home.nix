@@ -14,7 +14,7 @@
       enable_audio_bell = false;
       cursor_beam_thickness = 1.5;
       cursor_trail = 4;
-      cusor_trail_decay = "0.08 0.081";
+      cursor_trail_decay = "0.2 0.35";
       cursor_trail_start_threshold = "150 3";
       scrollback_lines = 20000;
       wheel_scroll_multiplier = 6;
@@ -26,10 +26,36 @@
       italic_font = "auto";
       bold_italic_font = "auto";
       disable_ligatures = "never";
+      modify_font = "baseline -2px";
+
+      tab_bar_style = "separator";
+      tab_separator = "\" │ \"";
+      tab_bar_edge = "top";
+      tab_bar_align = "center";
+      tab_bar_margin_width = 4;
+      tab_bar_margin_height = "6 6";
+      tab_bar_show_new_tab_button = false;
+      tab_bar_min_tabs = 2;
+      active_tab_background = "#585b70";
+      active_tab_foreground = "#cdd6f4";
+      active_tab_font_style = "bold";
+      inactive_tab_background = "#313244";
+      inactive_tab_foreground = "#bac2de";
+      inactive_tab_font_style = "normal";
+      tab_bar_background = "#181825";
+      tab_bar_margin_color = "#1e1e2e";
+      tab_title_template = "{fmt.fg._f38ba8}{bell_symbol}{fmt.fg._a6e3a1}{activity_symbol}{fmt.fg.tab}{index} {title.strip()}";
+      tab_activity_symbol = " ";
+      bell_on_tab = " ";
+      tab_switch_strategy = "previous";
     };
 
     keybindings = {
       "ctrl+f" = "search_scrollback";
+      "ctrl+t" = "new_tab";
+      "ctrl+w" = "close_tab";
+      "ctrl+tab" = "next_tab";
+      "ctrl+shift+tab" = "previous_tab";
     };
 
     extraConfig = ''
