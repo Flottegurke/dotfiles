@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, inputs, pkgs, ... }:
 {
   xdg.configFile."fsh/catppuccin-mocha.ini" = lib.mkIf config.programs.zsh.enable {
     source = ./themes/catppuccin-mocha.ini;
@@ -7,6 +7,7 @@
   programs.zsh = lib.mkIf config.programs.zsh.enable {
     enableCompletion = true;
     syntaxHighlighting.enable = false;
+    defaultKeymap = "emacs";
 
     shellAliases = {
       rg = "rg --smart-case --hyperlink-format=kitty";
@@ -92,6 +93,53 @@
       (lib.mkOrder 2000 ''
         # Autosuggestion keybinding
         bindkey '^@' autosuggest-accept
+
+
+        # Whole word keybindings
+        bindkey -M emacs '^[[1;5D' backward-word
+        bindkey -M emacs '^[[1;5C' forward-word
+        bindkey -M emacs '^H' backward-kill-word
+        bindkey -M emacs '^[[3;5~' kill-word
+
+        # Shift Select
+        source ${inputs.zsh-shift-select}/zsh-shift-select.plugin.zsh
+        zle_highlight+=(region:bg=#585b70,fg=#cdd6f4)
+
+        # Synchronize Zsh selection state with Kitty
+        function kitty-selection-update() {
+          [[ -n "$KITTY_WINDOW_ID" ]] || return 0
+          if (( REGION_ACTIVE && CURSOR != MARK )); then
+            printf '\033]1337;SetUserVar=zsh_selection=MQ==\007' > /dev/tty
+          else
+            printf '\033]1337;SetUserVar=zsh_selection\007' > /dev/tty
+          fi
+        }
+
+        # Clear selection state when leaving the command-line editor
+        function kitty-selection-reset() {
+          [[ -n "$KITTY_WINDOW_ID" ]] || return 0
+          printf '\033]1337;SetUserVar=zsh_selection\007' > /dev/tty
+        }
+
+        # Copy the selected command-line text
+        function kitty-copy-region() {
+          if (( REGION_ACTIVE && CURSOR != MARK )); then
+            local -i start=$(( CURSOR < MARK ? CURSOR : MARK ))
+            local -i end=$(( CURSOR > MARK ? CURSOR : MARK ))
+
+            print -rn -- "''${BUFFER[start+1,end]}" |
+              ${pkgs.wl-clipboard}/bin/wl-copy
+          fi
+        }
+
+        zle -N kitty-copy-region
+
+        bindkey -M shift-select '^[[99;6u' kitty-copy-region
+
+        autoload -Uz add-zle-hook-widget
+        add-zle-hook-widget line-pre-redraw kitty-selection-update
+        add-zle-hook-widget line-finish kitty-selection-reset
+
 
         # Fast Syntax Highlighting
         export FAST_WORK_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/fsh"

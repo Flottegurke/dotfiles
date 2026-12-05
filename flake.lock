@@ -157,7 +157,24 @@
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "plasma-manager": "plasma-manager"
+        "plasma-manager": "plasma-manager",
+        "zsh-shift-select": "zsh-shift-select"
+      }
+    },
+    "zsh-shift-select": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792488625,
+        "narHash": "sha256-GHNyKDMZl72b03bR+iR1oA62h6GBaEdb3fryt0xlDsw=",
+        "owner": "jirutka",
+        "repo": "zsh-shift-select",
+        "rev": "3f45aaf63dbcb9819f1cc19cb1143c86a2ca98a7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jirutka",
+        "repo": "zsh-shift-select",
+        "type": "github"
       }
     }
   },

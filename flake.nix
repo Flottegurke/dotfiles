@@ -27,6 +27,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+
+    zsh-shift-select = {
+      url = "github:jirutka/zsh-shift-select";
+      flake = false;
+    };
   };
 
   outputs = inputs@{ flake-parts, ... }: flake-parts.lib.mkFlake { inherit inputs; } {
@@ -37,6 +42,5 @@
       ./parts/packages.nix
       ./parts/isos.nix
     ];
-
   };
 }
