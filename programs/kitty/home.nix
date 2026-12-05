@@ -48,14 +48,42 @@
       tab_activity_symbol = " ";
       bell_on_tab = " ";
       tab_switch_strategy = "previous";
+
+      enabled_layouts = "splits,stack,tall,grid";
+      window_border_width = "2pt";
+      active_border_color = "#585b70";
+      bell_border_color = "#f9e2af";
+      inactive_border_color = "#313244";
+      inactive_text_alpha = -0.70;
     };
 
     keybindings = {
       "ctrl+f" = "search_scrollback";
+
       "ctrl+t" = "new_tab";
       "ctrl+w" = "close_tab";
       "ctrl+tab" = "next_tab";
       "ctrl+shift+tab" = "previous_tab";
+
+      "alt+p" = "launch --location=split --cwd=current";
+      "alt+o" = "close_window";
+      "alt+s" = "toggle_layout stack";
+      "alt+t" = "layout_action rotate";
+      "alt+h" = "neighboring_window left";
+      "alt+l" = "neighboring_window right";
+      "alt+k" = "neighboring_window up";
+      "alt+j" = "neighboring_window down";
+      "alt+shift+h" = "move_window left";
+      "alt+shift+l" = "move_window right";
+      "alt+shift+k" = "move_window up";
+      "alt+shift+j" = "move_window down";
+      "alt+ctrl+h" = "resize_window narrower 20";
+      "alt+ctrl+l" = "resize_window wider 20";
+      "alt+ctrl+j" = "resize_window taller 10";
+      "alt+ctrl+k" = "resize_window shorter 10";
+      "alt+1" = "goto_layout splits";
+      "alt+2" = "goto_layout tall";
+      "alt+3" = "goto_layout grid";
     };
 
     extraConfig = ''
