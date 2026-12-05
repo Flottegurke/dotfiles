@@ -28,6 +28,9 @@
       touch_scroll_multiplier = 10;
       momentum_scroll = 0.95;
       scrollback_fill_enlarged_window = true;
+      allow_cloning = "ask";
+      allow_remote_control = "socket-only";
+      listen_on = "unix:\${XDG_RUNTIME_DIR}/kitty-{kitty_pid}.sock";
 
       bold_font = "auto";
       italic_font = "auto";
@@ -91,7 +94,6 @@
       "ctrl+8" = "goto_tab 8";
       "ctrl+9" = "goto_tab 9";
 
-      "alt+p" = "launch --location=split --cwd=current";
       "alt+o" = "close_window_with_confirmation ignore-shell";
       "alt+s" = "toggle_layout stack";
       "alt+t" = "layout_action rotate";
