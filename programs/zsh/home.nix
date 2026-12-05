@@ -26,6 +26,7 @@
 
     localVariables = {
       DIRSTACKSIZE = 20;
+      WORDCHARS = "";
     };
 
     history = {
