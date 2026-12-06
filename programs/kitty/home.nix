@@ -28,6 +28,7 @@
       touch_scroll_multiplier = 10;
       momentum_scroll = 0.95;
       scrollback_fill_enlarged_window = true;
+      notify_on_cmd_finish = "invisible 15 notify";
       allow_cloning = "ask";
       allow_remote_control = "socket-only";
       listen_on = "unix:\${XDG_RUNTIME_DIR}/kitty-{kitty_pid}.sock";
@@ -65,6 +66,14 @@
       bell_border_color = "#f9e2af";
       inactive_border_color = "#313244";
       inactive_text_alpha = -0.70;
+      window_title_bar = "top";
+      window_title_bar_min_windows = 2;
+      window_title_bar_align = "center";
+      window_title_bar_active_background = "#45475a";
+      window_title_bar_active_foreground = "#cdd6f4";
+      window_title_bar_inactive_background = "#181825";
+      window_title_bar_inactive_foreground = "#9399b2";
+      window_title_template = "{title.strip()}";
     };
 
     keybindings = {
@@ -84,6 +93,7 @@
 
       "ctrl+t" = "new_tab";
       "ctrl+w" = "close_tab";
+      "ctrl+shift+r" = "set_tab_title";
       "ctrl+tab" = "next_tab";
       "ctrl+shift+tab" = "previous_tab";
       "ctrl+1" = "goto_tab 1";
@@ -97,6 +107,8 @@
       "ctrl+9" = "goto_tab 9";
 
       "alt+o" = "close_window_with_confirmation ignore-shell";
+      "alt+r" = "set_window_title";
+      "alt+shift+s" = "toggle_layout stack";
       "alt+t" = "layout_action rotate";
       "alt+h" = "neighboring_window left";
       "alt+l" = "neighboring_window right";
@@ -123,4 +135,13 @@
       symbol_map U+e000-U+e00a,U+e0a0-U+e0a2,U+e0a3,U+e0b0-U+e0b3,U+e0b4-U+e0c8,U+e0ca,U+e0cc-U+e0d7,U+e200-U+e2a9,U+e300-U+e3e3,U+e5fa-U+e6b7,U+e700-U+e8ef,U+ea60-U+ec1e,U+ed00-U+efce,U+f000-U+f2ff,U+f300-U+f381,U+f400-U+f533,U+f0001-U+f1af0 Symbols Nerd Font Mono
     '';
   };
+
+  xdg.configFile."kitty/scripts/session-picker.py" = lib.mkIf osConfig.programs-config.kitty.enable {
+    source = ./scripts/session-picker.py;
+  };
+
+#  xdg.configFile."kitty/sessions" = lib.mkIf osConfig.programs-config.kitty.enable {
+#    source = ./sessions;
+#    recursive = true;
+#  };
 }
