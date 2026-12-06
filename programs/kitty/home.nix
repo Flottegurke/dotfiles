@@ -73,6 +73,8 @@
       "ctrl+up" = "scroll_to_prompt -1";
       "ctrl+down" = "scroll_to_prompt 1";
       "ctrl+shift+c" = "copy_selection_or_last_command_output";
+      "alt+s" = "kitten scripts/session-picker.py";
+      "alt+ctrl+shift+s" = "save_as_session --base-dir ~/.local/share/kitty/sessions --match=state:focused_os_window --use-foreground-process";
 
       # Don't intercept the key strokes to make zsh-shift-select work
       "ctrl+shift+left" = "no_op";
@@ -95,7 +97,6 @@
       "ctrl+9" = "goto_tab 9";
 
       "alt+o" = "close_window_with_confirmation ignore-shell";
-      "alt+s" = "toggle_layout stack";
       "alt+t" = "layout_action rotate";
       "alt+h" = "neighboring_window left";
       "alt+l" = "neighboring_window right";

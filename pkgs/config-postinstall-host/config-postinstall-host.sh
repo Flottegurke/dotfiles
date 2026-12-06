@@ -143,6 +143,7 @@ else
         gum style --foreground 3 "Skipped cloning dotfiles."
     fi
 fi
+mkdir -p ~/.local/share/kitty/sessions # shamelessly stupid command to enshure all desktop machines can save temporaty kitty sessions
 
 
 # -------------------- programm customisation  --------------------
