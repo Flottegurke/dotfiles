@@ -8,6 +8,7 @@
     enableCompletion = true;
     syntaxHighlighting.enable = false;
     defaultKeymap = "emacs";
+    dotDir = "${config.xdg.configHome}/zsh";
 
     shellAliases = {
       l = "lazygit";
