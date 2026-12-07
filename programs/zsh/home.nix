@@ -10,13 +10,15 @@
     defaultKeymap = "emacs";
 
     shellAliases = {
+      l = "lazygit";
+      s = "kitten ssh";
+
       rg = "rg --smart-case --hyperlink-format=kitty";
       diff = "diff --color=auto";
       grep = "grep --color=auto";
       df = "df -hT";
       du = "du -h";
       free = "free -h";
-      l = "lazygit";
     };
 
     setOptions = [
@@ -54,12 +56,12 @@
             --preview 'if [ -d {} ]; then ${pkgs.eza}/bin/eza -la --group-directories-first --color=always -- {}; \
             elif [ -f {} ]; then ${pkgs.bat}/bin/bat --color=always --paging=never --style=numbers --line-range=:200 -- {}; fi' \
             --preview-window='right,50%,wrap' --bind='ctrl-/:toggle-preview'"
-          export FZF_ALT_C_OPTS="--height=40% --min-height=12 --walker-skip .git,node_modules,.direnv,result
-            --preview '${pkgs.eza}/bin/eza -la --group-directories-first --color=always -- {}'
+          export FZF_ALT_C_OPTS="--height=41% --min-height=12 --walker-skip .git,node_modules,.direnv,result \
+            --preview '${pkgs.eza}/bin/eza -la --group-directories-first --color=always -- {}' \
             --preview-window='right,50%,wrap' --bind='ctrl-/:toggle-preview'"
           source ${config.programs.fzf.package}/share/fzf/key-bindings.zsh
-        bindkey -M emacs -r '^T' # Remove the original fzf binding
-        bindkey -M emacs '^[f' fzf-file-widget # Alt+F: fzf file selection
+          bindkey -M emacs -r '^T' # Remove the original fzf binding
+          bindkey -M emacs '^[f' fzf-file-widget # Alt+F: fzf file selection
         ''
       ))
 
