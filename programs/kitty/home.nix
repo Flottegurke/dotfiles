@@ -141,8 +141,8 @@
     source = ./scripts/session-picker.py;
   };
 
-#  xdg.configFile."kitty/sessions" = lib.mkIf osConfig.programs-config.kitty.enable {
-#    source = ./sessions;
-#    recursive = true;
-#  };
+  xdg.configFile."kitty/sessions" = lib.mkIf osConfig.programs-config.kitty.enable {
+    source = ./sessions;
+    recursive = true;
+  };
 }
