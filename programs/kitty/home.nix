@@ -29,9 +29,8 @@
       momentum_scroll = 0.95;
       scrollback_fill_enlarged_window = true;
       notify_on_cmd_finish = "invisible 15 notify";
-      allow_cloning = "ask";
-      allow_remote_control = "socket-only";
-      listen_on = "unix:\${XDG_RUNTIME_DIR}/kitty-{kitty_pid}.sock";
+      allow_cloning = "no";
+      allow_remote_control = "no";
 
       bold_font = "auto";
       italic_font = "auto";
