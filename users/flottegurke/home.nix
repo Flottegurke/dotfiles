@@ -6,6 +6,25 @@ in
   programs.git.settings.include.path = osConfig.age.secrets."users-flottegurke-git-identity".path;
   programs.zsh.enable = true;
 
+  home.sessionVariables = {
+    EDITOR = "vim";
+    SUDO_EDITOR = "vim";
+    VISUAL = "vim";
+    PAGER = "less";
+    BROWSER = "brave";
+    TERMINAL = "kitty";
+    MANPAGER = "sh -c 'col -bx | bat -l man -p'";
+    LESS = "-R";
+    COLORTERM = "truecolor";
+  };
+
+  home.sessionPath = [
+    "$HOME/.local/bin"
+  ];
+
+  xdg.enable = true;
+
+
   home.file.".thunderbird/default/user.js".force = thunderbirdEnabled;
   home.activation.privateThunderbirdAccount = lib.mkIf thunderbirdEnabled (
     lib.hm.dag.entryAfter [ "linkGeneration" ] ''
