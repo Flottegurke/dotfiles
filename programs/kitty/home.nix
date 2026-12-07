@@ -41,6 +41,7 @@
 
       tab_bar_style = "separator";
       tab_separator = "\" │ \"";
+      tab_bar_filter = "session:~";
       tab_bar_edge = "top";
       tab_bar_align = "center";
       tab_bar_margin_width = 4;
@@ -91,7 +92,7 @@
       "ctrl+shift+home" = "no_op";
       "ctrl+shift+end" = "no_op";
 
-      "ctrl+t" = "new_tab";
+      "ctrl+t" = "launch --type=tab --add-to-session .";
       "ctrl+w" = "close_tab";
       "ctrl+shift+r" = "set_tab_title";
       "ctrl+tab" = "next_tab";
