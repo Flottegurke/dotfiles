@@ -92,18 +92,6 @@
         source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
       '')
 
-      (lib.mkOrder 1200 ''
-        _kitty_clone_split() {
-          zle -I
-          kitten @ --to "$KITTY_LISTEN_ON" launch --location=split --cwd "$PWD" --copy-env > /dev/null
-          zle reset-prompt
-        }
-
-        zle -N _kitty_clone_split
-
-        bindkey -M emacs '^[p' _kitty_clone_split
-      '')
-
       (lib.mkOrder 2000 ''
         # Autosuggestions
         ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=()

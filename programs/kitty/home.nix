@@ -106,6 +106,7 @@
       "ctrl+8" = "goto_tab 8";
       "ctrl+9" = "goto_tab 9";
 
+      "alt+p" = "launch --location=split --cwd=current --copy-env --env=SHLVL=$((SHLVL-1)) --add-to-session=. --hold-after-ssh";
       "alt+o" = "close_window_with_confirmation ignore-shell";
       "alt+r" = "set_window_title";
       "alt+shift+s" = "toggle_layout stack";
