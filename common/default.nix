@@ -73,9 +73,7 @@ in
     lazygit
     rsync
     ripgrep
-    nvitop
     btop
-    wavemon
     inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.config-new-user
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.config-new-host

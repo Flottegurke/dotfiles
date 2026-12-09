@@ -8,6 +8,7 @@ lib.mkIf config.roles-config.desktop-base.enable {
     rpi-imager
     wireguard-tools
     nerd-fonts.symbols-only
+    nvitop
   ];
   programs.thunderbird.enable = true;
   programs-config.brave.enable = true;

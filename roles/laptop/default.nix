@@ -10,5 +10,9 @@ lib.mkIf config.roles-config.laptop.enable {
 
   services.libinput.touchpad.tapping = true;
   services.libinput.touchpad.naturalScrolling = true;
+
+  environment.systemPackages = with pkgs; [
+    wavemon
+  ];
 }
 
