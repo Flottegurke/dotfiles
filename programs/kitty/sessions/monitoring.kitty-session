@@ -1,59 +1,49 @@
-# Monitoring dashboard for NixOS/Linux with Nix flakes enabled.
 # No monitoring packages need to be permanently installed.
 # Privileged tools ask for confirmation before invoking sudo.
 
 new_tab Overview
-enabled_layouts stack,grid,splits
 layout splits
 launch --hold --title btop nix run nixpkgs#btop
 
 new_tab Processes
-enabled_layouts grid,stack,splits
 layout grid
 launch --hold --title htop nix run nixpkgs#htop
 launch --hold --title bottom nix run nixpkgs#bottom
 launch --hold --title procs nix run nixpkgs#procs -- --watch
 
 new_tab Network
-enabled_layouts grid,stack,splits
 layout grid
 launch --hold --title bmon nix run nixpkgs#bmon
 launch --hold --title nload nix run nixpkgs#nload
 launch --hold --title "Socket connections" nix shell nixpkgs#procps -c watch -n 2 ss -tunap
 
 new_tab Network advanced
-enabled_layouts grid,stack,splits
 layout grid
 launch --hold --title iftop sh -c 'printf "Start iftop with sudo? [y/N] "; read -r answer; [ "$answer" = y ] || exit 0; exec sudo -- nix run nixpkgs#iftop -- -n -P'
 launch --hold --title nethogs sh -c 'printf "Start nethogs with sudo? [y/N] "; read -r answer; [ "$answer" = y ] || exit 0; exec sudo -- nix run nixpkgs#nethogs'
 
 new_tab Storage
-enabled_layouts grid,stack,splits
 layout grid
 launch --hold --title iotop sh -c 'printf "Start iotop with sudo? [y/N] "; read -r answer; [ "$answer" = y ] || exit 0; exec sudo -- nix run nixpkgs#iotop -- -o'
 launch --hold --title iostat nix shell nixpkgs#sysstat -c iostat -xz 2
 launch --hold --title "Filesystem usage" nix run nixpkgs#duf
 
 new_tab GPU
-enabled_layouts stack,grid,splits
 layout grid
 launch --hold --title nvtop --env=NIXPKGS_ALLOW_UNFREE=1 nix run --impure nixpkgs#nvtopPackages.full
 launch --hold --title "nvitop (NVIDIA only)" --env=NIXPKGS_ALLOW_UNFREE=1 sh -c 'if command -v nvidia-smi >/dev/null 2>&1 || [ -e /dev/nvidiactl ]; then exec nix run nixpkgs#nvitop; else printf "No NVIDIA driver/device detected.\n"; fi'
 
 new_tab Wireless
-enabled_layouts stack,grid,splits
 layout grid
 launch --hold --title wavemon nix run nixpkgs#wavemon
 
 new_tab Logs
-enabled_layouts grid,stack,splits
 layout grid
 launch --hold --title "System journal" journalctl -f -n 50 --no-pager
 launch --hold --title "Warnings and errors" journalctl -f -n 50 -p warning --no-pager
 launch --hold --title "Kernel journal" journalctl -k -f -n 50 --no-pager
 
 new_tab System
-enabled_layouts grid,stack,splits
 layout grid
 launch --hold --title fastfetch nix run nixpkgs#fastfetch
 launch --hold --title "Hardware sensors" nix shell nixpkgs#lm_sensors -c sensors
