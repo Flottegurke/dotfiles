@@ -65,7 +65,7 @@
         truncation_symbol = "…/";
         truncate_to_repo = true;
         fish_style_pwd_dir_length = 3;
-        read_only = " 󰌾 ";
+        read_only = "  ";
         read_only_style = "bold red";
 
         style = "bold sapphire";
@@ -85,15 +85,15 @@
       };
 
       git_status = {
-        conflicted = "[ $count](bold red) ";
-        ahead = "[$count](bold sapphire) ";
+        conflicted = "[󰅚 $count](bold red) ";
+        ahead = "[ $count](bold sapphire) ";
         behind = "[ $count](bold peach) ";
         diverged = "[ $ahead_count](bold sapphire) [ $behind_count](bold peach) ";
         untracked = "[ $count](bold peach) ";
         stashed = "[ $count](mauve) ";
         modified = "[ $count](yellow) ";
         staged = "[ $count](green) ";
-        renamed = "[󰑕 $count](blue) ";
+        renamed = "󱀱 $count](blue) ";
         deleted = "[󰮉 $count](red) ";
 
         style = "bold yellow";
@@ -120,11 +120,11 @@
 
       status = {
         disabled = false;
-        symbol = "✘ ";
-        not_executable_symbol = "󰌾 ";
+        symbol = "󰅚 ";
+        not_executable_symbol = "󰜺 ";
         not_found_symbol = " ";
-        sigint_symbol = " ";
-        signal_symbol = " ";
+        sigint_symbol = "󰙧 ";
+        signal_symbol = "󰗖 ";
         recognize_signal_code = true;
         map_symbol = true;
 
@@ -161,7 +161,7 @@
       };
       sudo = {
         disabled = false;
-        symbol = "󰌆 ";
+        symbol = "󰍀 ";
 
         style = "bold peach";
         format = "[$symbol]($style) ";
