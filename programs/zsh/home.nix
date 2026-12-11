@@ -102,11 +102,12 @@
         bindkey '^@' autosuggest-accept
 
 
-        # Whole word keybindings
+        # Default edeting keybindings
         bindkey -M emacs '^[[1;5D' backward-word
         bindkey -M emacs '^[[1;5C' forward-word
         bindkey -M emacs '^H' backward-kill-word
         bindkey -M emacs '^[[3;5~' kill-word
+        bindkey -M emacs '^[[3~' delete-char
 
         # Shift Select
         source ${inputs.zsh-shift-select}/zsh-shift-select.plugin.zsh
