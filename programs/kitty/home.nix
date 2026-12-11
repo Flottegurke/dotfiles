@@ -83,6 +83,7 @@
       "ctrl+down" = "scroll_to_prompt 1";
       "ctrl+shift+c" = "copy_selection_or_last_command_output";
       "alt+s" = "kitten scripts/session-picker.py";
+      "alt+q" = "close_session .";
       "alt+ctrl+shift+s" = "save_as_session --base-dir ~/.local/share/kitty/sessions --match=state:focused_os_window --use-foreground-process";
 
       # Don't intercept the key strokes to make zsh-shift-select work
