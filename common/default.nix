@@ -74,6 +74,8 @@ in
     rsync
     ripgrep
     btop
+    dust
+    duf
     inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.config-new-user
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.config-new-host
