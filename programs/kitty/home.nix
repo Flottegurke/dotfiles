@@ -146,4 +146,10 @@
     source = ./sessions;
     recursive = true;
   };
+
+  xdg.configFile."kitty/ssh.conf" = lib.mkIf osConfig.programs-config.kitty.enable {
+    text = ''
+      shell_integration enabled
+    '';
+  };
 }
