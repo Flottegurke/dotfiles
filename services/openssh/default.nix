@@ -40,7 +40,7 @@ lib.mkIf config.services.openssh.enable {
       ClientAliveInterval = 300;
       ClientAliveCountMax = 4;
       LoginGraceTime = "30s";
-      MaxSessions = 10;
+      MaxSessions = 32;
 
       # unwanted features
       GatewayPorts = "no";
