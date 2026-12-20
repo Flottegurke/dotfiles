@@ -138,17 +138,18 @@
     '';
   };
 
-  xdg.configFile."kitty/scripts/session-picker.py" = lib.mkIf osConfig.programs-config.kitty.enable {
-    source = ./scripts/session-picker.py;
-  };
+  xdg.configFile = lib.mkIf osConfig.programs-config.kitty.enable {
+    "kitty/scripts" = {
+      source = ./scripts;
+      recursive = true;
+    };
 
-  xdg.configFile."kitty/sessions" = lib.mkIf osConfig.programs-config.kitty.enable {
-    source = ./sessions;
-    recursive = true;
-  };
+    "kitty/sessions" = {
+      source = ./sessions;
+      recursive = true;
+    };
 
-  xdg.configFile."kitty/ssh.conf" = lib.mkIf osConfig.programs-config.kitty.enable {
-    text = ''
+    "kitty/ssh.conf".text = ''
       shell_integration enabled
     '';
   };
