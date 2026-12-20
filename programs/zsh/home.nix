@@ -171,7 +171,7 @@
             local arg
 
             for arg in "$@"; do
-              [[ "$arg" == -* ]] && break
+              [[ "$arg" == -* ]] && continue
               packages+=("''${arg##*#}")
             done
 
