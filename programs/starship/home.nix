@@ -10,7 +10,7 @@
       add_newline = true;
 
       format = "$username$hostname$directory$git_branch$status$character";
-      right_format = "$cmd_duration$jobs$shlvl$sudo$git_status$nix_shell$java$python$nodejd$rust$cmake";
+      right_format = "$cmd_duration$jobs$shlvl$sudo$git_status$nix_shell$java$python$nodejs$rust$cmake";
 
       palette = "catppuccin_mocha";
 
@@ -93,7 +93,7 @@
         stashed = "[ $count](mauve) ";
         modified = "[ $count](yellow) ";
         staged = "[ $count](green) ";
-        renamed = "󱀱 $count](blue) ";
+        renamed = "[󱀱 $count](blue) ";
         deleted = "[󰮉 $count](red) ";
 
         style = "bold yellow";
